@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>PolicySense — อัปโหลดกรมธรรม์</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <p>PolicySense</p>
+    <nav>
+      <a href="upload.html">1 · อัปโหลด</a>
+      <a href="dashboard.html">2 · แดชบอร์ด</a>
+      <a href="chat.html">3 · ถามผู้ช่วย AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <p>ขั้นตอนที่ 1 ของการเริ่มต้น</p>
+    <h1>อัปโหลดกรมธรรม์ทุกฉบับที่มี</h1>
+    <p>
+      PDF จากอีเมล หรือรูปถ่ายจากแชท LINE ก็ได้ —
+      เมื่อครบทุกฉบับ AI จะทำการที่คุณต้องทำเอง 3 อย่างในขั้นตอนถัดไปแทนคุณ
+    </p>
+
+    <div class="dropzone">
+      <p><strong>ลากไฟล์มาวาง หรือคลิกเพื่อเลือก</strong></p>
+      <input type="file" multiple />
+      <p><button type="button" class="link-btn">หรือใช้ไฟล์ตัวอย่าง 3 ฉบับ (เดโม)</button></p>
+    </div>
+
+    <ul class="file-list">
+      <li><span>AIA_HealthHappy_กรมธรรม์.pdf</span> <button type="button" class="link-btn">ลบ</button></li>
+      <li><span>LINE_แชทประกันเมืองไทยPA.jpg</span> <button type="button" class="link-btn">ลบ</button></li>
+      <li><span>KTC_ประกันบัตรเครดิต_อีเมล.pdf</span> <button type="button" class="link-btn">ลบ</button></li>
+    </ul>
+
+    <h2>ขั้นตอนที่ AI จะทำ</h2>
+    <ol>
+      <li>อ่านตัวอักษรจากเอกสาร (OCR)</li>
+      <li>สรุปความคุ้มครองรายฉบับ</li>
+      <li>เทียบทั้งหมด → หาจุดซ้ำและจุดโหว่</li>
+    </ol>
+
+    <a href="dashboard.html"><button type="button">ให้ AI วิเคราะห์กรมธรรม์ →</button></a>
+  </main>
+</body>
+</html>

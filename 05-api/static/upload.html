@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>PolicySense — อัปโหลดกรมธรรม์</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <p>PolicySense</p>
+    <nav>
+      <a href="upload.html">1 · อัปโหลด</a>
+      <a href="dashboard.html">2 · แดชบอร์ด<span class="nav-badge-slot"></span></a>
+      <a href="chat.html">3 · ถามผู้ช่วย AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <p>ขั้นตอนที่ 1 ของการเริ่มต้น</p>
+    <h1>อัปโหลดกรมธรรม์ทุกฉบับที่มี</h1>
+    <p>
+      PDF จากอีเมล หรือรูปถ่ายจากแชท LINE ก็ได้ —
+      เมื่อครบทุกฉบับ AI จะทำการที่คุณต้องทำเอง 3 อย่างในขั้นตอนถัดไปแทนคุณ
+    </p>
+
+    <div id="idleSection">
+      <div class="dropzone" id="dropzone">
+        <p><strong>ลากไฟล์มาวาง หรือคลิกเพื่อเลือก</strong></p>
+        <input type="file" id="fileInput" multiple hidden />
+        <p><button type="button" class="link-btn" id="demoBtn">หรือใช้ไฟล์ตัวอย่าง 3 ฉบับ (เดโม)</button></p>
+      </div>
+
+      <ul class="file-list" id="fileList"></ul>
+
+      <h2>ขั้นตอนที่ AI จะทำ</h2>
+      <ol>
+        <li>อ่านตัวอักษรจากเอกสาร (OCR)</li>
+        <li>สรุปความคุ้มครองรายฉบับ</li>
+        <li>เทียบทั้งหมด → หาจุดซ้ำและจุดโหว่</li>
+      </ol>
+
+      <button type="button" id="runBtn" disabled>ให้ AI วิเคราะห์กรมธรรม์ →</button>
+    </div>
+
+    <div class="progress-steps" id="progressSection" hidden>
+      <div class="progress-step" data-step="0"><span class="dot">1</span><span>อ่านตัวอักษรจากเอกสาร (OCR)</span></div>
+      <div class="progress-step" data-step="1"><span class="dot">2</span><span>สรุปความคุ้มครองรายฉบับ</span></div>
+      <div class="progress-step" data-step="2"><span class="dot">3</span><span>เทียบทั้งหมด → หาจุดซ้ำและจุดโหว่</span></div>
+      <p id="progressDone" style="color:var(--teal);font-weight:500" hidden>วิเคราะห์ครบแล้ว — กำลังไปหน้าสรุปผล…</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

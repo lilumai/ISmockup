@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>PolicySense — แดชบอร์ด</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <p>PolicySense</p>
+    <nav>
+      <a href="upload.html">1 · อัปโหลด</a>
+      <a href="dashboard.html">2 · แดชบอร์ด<span class="nav-badge-slot"></span></a>
+      <a href="chat.html">3 · ถามผู้ช่วย AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>ภาพรวมความคุ้มครองของคุณ</h1>
+    <p>AI อ่านครบ 3 ฉบับ (เบี้ยรวม 35,400 บ./ปี) — พบ <strong style="color:var(--amber)">2 หมวดซ้ำซ้อน</strong> · <strong style="color:var(--red)">2 หมวดยังขาด</strong></p>
+
+    <div class="coverage-grid">
+      <div class="coverage-card">
+        <span class="badge badge-duplicate">ซ้ำซ้อน</span>
+        <svg width="92" height="92">
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#0F6E56" stroke-width="9"
+            stroke-dasharray="260.75 260.75" stroke-linecap="round" transform="rotate(-90 46 46)" />
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">100%</text>
+        </svg>
+        <h3>ชีวิต</h3>
+        <p class="sub">เสียชีวิตจากอุบัติเหตุ</p>
+        <p class="current">1,500,000</p>
+        <p class="target">เป้าหมายที่ควรมี 1,500,000 บ.</p>
+        <details>
+          <summary>มาจากกรมธรรม์ไหน?</summary>
+          <ul>
+            <li>เมืองไทย PA Plus · 1,000,000</li>
+            <li>บัตรเครดิต KTC · 500,000</li>
+          </ul>
+          <p>รวมกัน 2 กรมธรรม์เกินความจำเป็น — ระวัง: ยังไม่มีความคุ้มครองการเสียชีวิตจากการเจ็บป่วย (ทั้งคู่คุ้มครองเฉพาะอุบัติเหตุ)</p>
+        </details>
+      </div>
+
+      <div class="coverage-card">
+        <span class="badge badge-gap">ยังขาด</span>
+        <svg width="92" height="92">
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#D9E2DF" stroke-width="9"
+            stroke-dasharray="0 260.75" stroke-linecap="round" transform="rotate(-90 46 46)" />
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">0%</text>
+        </svg>
+        <h3>โรคร้ายแรง</h3>
+        <p class="sub">เงินก้อนเมื่อตรวจพบ</p>
+        <p class="current">—</p>
+        <p class="target">เป้าหมายที่ควรมี 1,000,000 บ.</p>
+        <details>
+          <summary>มาจากกรมธรรม์ไหน?</summary>
+          <p>ไม่มีกรมธรรม์คุ้มครองเลย — ควรพิจารณาเพิ่มโดยเฉพาะถ้ามีประวัติครอบครัวเป็นโรคร้ายแรง</p>
+        </details>
+      </div>
+
+      <div class="coverage-card">
+        <span class="badge badge-ok">ครบแล้ว</span>
+        <svg width="92" height="92">
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#0F6E56" stroke-width="9"
+            stroke-dasharray="219.03 260.75" stroke-linecap="round" transform="rotate(-90 46 46)" />
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">84%</text>
+        </svg>
+        <h3>ผู้ป่วยใน (IPD)</h3>
+        <p class="sub">ค่ารักษา + ค่าชดเชย/ครั้ง</p>
+        <p class="current">210,000</p>
+        <p class="target">เป้าหมายที่ควรมี 250,000 บ.</p>
+        <details>
+          <summary>มาจากกรมธรรม์ไหน?</summary>
+          <ul><li>AIA Health Happy · ค่าชดเชย 150,000 + IPD 60,000</li></ul>
+          <p>ครอบคลุมการรักษาโรคทั่วไปได้ดีในระดับหนึ่งแล้ว</p>
+        </details>
+      </div>
+
+      <div class="coverage-card">
+        <span class="badge badge-duplicate">ซ้ำซ้อน</span>
+        <svg width="92" height="92">
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#EF9F27" stroke-width="9"
+            stroke-dasharray="144.86 260.75" stroke-linecap="round" transform="rotate(-90 46 46)" />
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">56%</text>
+        </svg>
+        <h3>อุบัติเหตุ</h3>
+        <p class="sub">ค่ารักษา/ครั้ง</p>
+        <p class="current">50,000</p>
+        <p class="target">เป้าหมายที่ควรมี 90,000 บ.</p>
+        <details>
+          <summary>มาจากกรมธรรม์ไหน?</summary>
+          <ul>
+            <li>เมืองไทย PA Plus · 30,000</li>
+            <li>บัตรเครดิต KTC · 20,000</li>
+          </ul>
+          <p>2 กรมธรรม์ซ้อนกัน — อาจเคลมได้ตามจริงเพียงครั้งเดียว (ไม่ใช่ทั้ง 2 ฉบับ) ควรเก็บ KTC ไว้เพราะฟรี ไม่มีค่าใช้จ่ายเพิ่ม</p>
+        </details>
+      </div>
+
+      <div class="coverage-card">
+        <span class="badge badge-low">ยังไม่พอ</span>
+        <svg width="92" height="92">
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#EF9F27" stroke-width="9"
+            stroke-dasharray="130.38 260.75" stroke-linecap="round" transform="rotate(-90 46 46)" />
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">50%</text>
+        </svg>
+        <h3>ค่าห้อง</h3>
+        <p class="sub">ต่อคืน</p>
+        <p class="current">4,000</p>
+        <p class="target">เป้าหมายที่ควรมี 8,000 บ.</p>
+        <details>
+          <summary>มาจากกรมธรรม์ไหน?</summary>
+          <ul><li>AIA Health Happy · 4,000/คืน สูงสุด 90 คืน</li></ul>
+          <p>ค่าห้องมาตรฐาน รพ.เอกชนขนาดกลางปัจจุบันเฉลี่ยเกิน 4,000 บาท/คืนแล้ว — ส่วนต่างต้องจ่ายเอง</p>
+        </details>
+      </div>
+
+      <div class="coverage-card">
+        <span class="badge badge-gap">ยังขาด</span>
+        <svg width="92" height="92">
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+          <circle cx="46" cy="46" r="41.5" fill="none" stroke="#D9E2DF" stroke-width="9"
+            stroke-dasharray="0 260.75" stroke-linecap="round" transform="rotate(-90 46 46)" />
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">0%</text>
+        </svg>
+        <h3>ผู้ป่วยนอก (OPD)</h3>
+        <p class="sub">เข้าพบแพทย์ทั่วไป</p>
+        <p class="current">—</p>
+        <p class="target">เป้าหมายที่ควรมี 30,000 บ.</p>
+        <details>
+          <summary>มาจากกรมธรรม์ไหน?</summary>
+          <p>ไม่มีเลย เสี่ยงเวลาไปหาหมอทั่วไปที่ไม่ต้องนอนโรงพยาบาล เบี้ยไม่แพงถ้าซื้อเสริม (PA คุ้มครองเฉพาะอุบัติเหตุ)</p>
+        </details>
+      </div>
+    </div>
+
+    <details style="margin-top:1.5rem">
+      <summary style="cursor:pointer;color:var(--teal);font-weight:500">ดูรายกรมธรรม์ทั้ง 3 ฉบับ</summary>
+      <div class="policy-list" style="margin-top:0.75rem">
+        <div class="policy-card">
+          <span class="tag">สุขภาพ</span> <span class="sub" style="font-size:0.75rem">ถือเอง</span>
+          <h3 style="margin:0.5rem 0 0">AIA · AIA Health Happy</h3>
+          <ul>
+            <li><span>ค่าห้อง/ค่าอาหาร (IPD)</span><span>4,000/คืน</span></li>
+            <li><span>ค่าชดเชยรายวัน</span><span>150,000/ครั้ง</span></li>
+            <li><span>ค่ารักษา IPD</span><span>60,000/ครั้ง</span></li>
+          </ul>
+          <p style="border-top:1px solid var(--border);padding-top:0.5rem;font-size:0.8rem">เบี้ย 28,500 บ./ปี</p>
+        </div>
+        <div class="policy-card">
+          <span class="tag">อุบัติเหตุ</span> <span class="sub" style="font-size:0.75rem">แถมจากธนาคาร</span>
+          <h3 style="margin:0.5rem 0 0">เมืองไทยประกันภัย · PA Plus</h3>
+          <ul>
+            <li><span>ค่ารักษาอุบัติเหตุ</span><span>30,000/ครั้ง</span></li>
+            <li><span>เสียชีวิตจากอุบัติเหตุ</span><span>1,000,000</span></li>
+          </ul>
+          <p style="border-top:1px solid var(--border);padding-top:0.5rem;font-size:0.8rem">เบี้ย 6,900 บ./ปี</p>
+        </div>
+        <div class="policy-card">
+          <span class="tag">อุบัติเหตุ</span> <span class="sub" style="font-size:0.75rem">แถมบัตร</span>
+          <h3 style="margin:0.5rem 0 0">KTC · ประกันอุบัติเหตุแถมบัตร</h3>
+          <ul>
+            <li><span>ค่ารักษาอุบัติเหตุ</span><span>20,000/ครั้ง</span></li>
+            <li><span>เสียชีวิตจากอุบัติเหตุ</span><span>500,000</span></li>
+          </ul>
+          <p style="border-top:1px solid var(--border);padding-top:0.5rem;font-size:0.8rem">เบี้ย ฟรี</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="decide-panel">
+      <p style="color:#E9F2EF;font-weight:600;margin:0">พร้อมตัดสินใจแล้ว? คุณเป็นคนเลือก — เราแค่หาข้อมูลอีกต่อให้</p>
+      <p>ทุกการตัดสินใจจะถูกบันทึกไว้ และเมื่อรู้ผลจริง ระบบจะเรียนรู้เพื่อจะแนะนำแม่นขึ้นเรื่อย ๆ</p>
+      <div class="actions">
+        <button type="button" id="claimBtn">🔥 ยื่นเคลม</button>
+        <button type="button" id="buyMoreBtn">➕ ซื้อเพิ่มเติมหมวดที่ยังขาด (โรคร้ายแรง/OPD)</button>
+        <a href="chat.html"><button type="button" class="btn-outline">💬 ถามผู้ช่วย AI ต่อ</button></a>
+      </div>
+    </div>
+
+    <h2>↻ Feedback loop — บันทึกผลจริงเพื่อให้ระบบเรียนรู้</h2>
+    <div id="feedbackLoop"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

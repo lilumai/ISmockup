@@ -1,0 +1,225 @@
+:root {
+  --ink: #0E2A33;
+  --deep: #12262C;
+  --teal: #0F6E56;
+  --teal-dark: #0C5A47;
+  --teal-soft: #5DCAA5;
+  --mint: #E1F5EE;
+  --bg: #F6F8F7;
+  --card: #FFFFFF;
+  --border: #E2EAE7;
+  --sub: #5F7470;
+  --faint: #9AACA7;
+  --amber: #854F0B;
+  --amber-bg: #FAEEDA;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--deep);
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+/* ---------- header / nav ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+}
+
+header p { margin: 0; font-weight: 600; color: var(--ink); }
+
+header nav { display: flex; gap: 0.25rem; }
+
+header nav a {
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--sub);
+  text-decoration: none;
+}
+
+header nav a:hover { background: var(--mint); color: var(--teal); }
+
+/* ---------- headings ---------- */
+h1 { font-size: 1.6rem; color: var(--deep); margin-bottom: 0.25rem; }
+h2 { font-size: 1.1rem; color: var(--deep); margin-top: 2rem; }
+p { color: var(--sub); }
+
+/* ---------- login ---------- */
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  background: var(--ink);
+}
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 1.5rem;
+}
+.login-card { width: 100%; max-width: 360px; }
+label { display: block; margin-bottom: 1rem; font-size: 0.9rem; font-weight: 500; color: var(--sub); }
+input[type="email"], input[type="password"], input[type="text"] {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font: inherit;
+}
+button, .btn {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.8rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+button:hover { background: var(--teal-dark); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--teal-soft);
+  color: var(--teal);
+}
+
+/* ---------- upload ---------- */
+.dropzone {
+  margin-top: 1.5rem;
+  border: 2px dashed var(--border);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--card);
+}
+.file-list { list-style: none; padding: 0; }
+.file-list li {
+  display: flex;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--teal);
+  text-decoration: underline;
+  padding: 0;
+  font-weight: 500;
+}
+ol { color: var(--sub); }
+
+/* ---------- coverage grid ---------- */
+.coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.coverage-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+.coverage-card h3 { margin: 0.5rem 0 0; font-size: 1rem; }
+.coverage-card .sub { font-size: 0.75rem; color: var(--faint); margin: 0; }
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  margin-top: 0.4rem;
+}
+.badge-duplicate, .badge-low { background: var(--amber-bg); color: var(--amber); }
+.badge-gap { background: var(--red-bg); color: var(--red); }
+.badge-ok { background: var(--mint); color: var(--teal); }
+.current { font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0 0; }
+.target { font-size: 0.75rem; color: var(--faint); }
+.coverage-card details { text-align: left; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.8rem; }
+.coverage-card summary { color: var(--teal); cursor: pointer; font-weight: 500; }
+
+/* ---------- policy list ---------- */
+.policy-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 0.75rem; }
+.policy-card { border: 1px solid var(--border); border-radius: 0.9rem; padding: 1rem; background: var(--card); }
+.policy-card .tag { font-size: 0.7rem; background: var(--mint); color: var(--teal); padding: 0.1rem 0.5rem; border-radius: 999px; }
+.policy-card ul { list-style: none; padding: 0; font-size: 0.8rem; }
+.policy-card li { display: flex; justify-content: space-between; gap: 0.5rem; }
+
+/* ---------- decide panel ---------- */
+.decide-panel {
+  background: var(--ink);
+  color: #E9F2EF;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+.decide-panel p { color: #9FBDB4; }
+.decide-panel .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+/* ---------- feedback loop ---------- */
+.decision-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.outcome-options button {
+  background: var(--card);
+  color: var(--sub);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* ---------- chat ---------- */
+.quick-questions { display: flex; flex-direction: column; gap: 0.5rem; list-style: none; padding: 0; }
+.quick-questions button {
+  text-align: left;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--teal);
+  font-weight: 500;
+}
+.chat-log { min-height: 200px; display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+.bubble { max-width: 80%; padding: 0.7rem 1rem; border-radius: 1rem; font-size: 0.9rem; }
+.bubble.user { align-self: flex-end; background: var(--teal); color: #fff; }
+.bubble.assistant { align-self: flex-start; background: var(--card); border: 1px solid var(--border); white-space: pre-wrap; }
+.chat-form { display: flex; gap: 0.5rem; }
+.chat-form input { flex: 1; }
+.disclaimer { font-size: 0.75rem; color: var(--faint); }

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>PolicySense — {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  {% if show_nav %}
+  <header>
+    <p>PolicySense</p>
+    <nav>
+      <a href="{{ url_for('upload') }}">1 · อัปโหลด</a>
+      <a href="{{ url_for('dashboard') }}">2 · แดชบอร์ด{% if pending_count %}<span class="nav-badge">{{ pending_count }}</span>{% endif %}</a>
+      <a href="{{ url_for('chat') }}">3 · ถามผู้ช่วย AI</a>
+    </nav>
+  </header>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

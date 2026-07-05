@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}อัปโหลดกรมธรรม์{% endblock %}
+{% block content %}
+<p>ขั้นตอนที่ 1 ของการเริ่มต้น</p>
+<h1>อัปโหลดกรมธรรม์ทุกฉบับที่มี</h1>
+<p>
+  PDF จากอีเมล หรือรูปถ่ายจากแชท LINE ก็ได้ —
+  เมื่อครบทุกฉบับ AI (ฝั่งเซิร์ฟเวอร์) จะสรุปให้ในขั้นตอนถัดไป
+</p>
+
+<div class="dropzone">
+  <p><strong>ตัวอย่างไฟล์ที่ระบบจะประมวลผลให้ (เดโม)</strong></p>
+  <ul class="file-list">
+    <li><span>AIA_HealthHappy_กรมธรรม์.pdf</span></li>
+    <li><span>LINE_แชทประกันเมืองไทยPA.jpg</span></li>
+    <li><span>KTC_ประกันบัตรเครดิต_อีเมล.pdf</span></li>
+  </ul>
+</div>
+
+<h2>ขั้นตอนที่ AI จะทำ</h2>
+<ol>
+  <li>อ่านตัวอักษรจากเอกสาร (OCR)</li>
+  <li>สรุปความคุ้มครองรายฉบับ</li>
+  <li>เทียบทั้งหมด → หาจุดซ้ำและจุดโหว่</li>
+</ol>
+
+<form method="post" action="{{ url_for('analyze') }}">
+  <button type="submit">ให้ AI วิเคราะห์กรมธรรม์ →</button>
+</form>
+<p class="disclaimer">หน้านี้ตัดแอนิเมชันขั้นตอนออกชั่วคราว — ปุ่มด้านบนคือฟอร์มที่ POST ตรงไปที่เซิร์ฟเวอร์ Python (ไม่มี JavaScript เลย) แอนิเมชันจะกลับมาในสเตจ 5 เมื่อต่อ API</p>
+{% endblock %}

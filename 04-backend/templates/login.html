@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}เข้าสู่ระบบ{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="login-panel">
+    <div class="login-card">
+      <h1>เข้าสู่ระบบ</h1>
+      <p>สมมติสถิติ — กดเข้าสู่ระบบได้เลย ไม่ต้องกรอกอะไรจริง (เซสชันจริงบนเซิร์ฟเวอร์)</p>
+
+      <form method="post" action="{{ url_for('login') }}">
+        <label>
+          อีเมล
+          <input type="email" name="email" value="demo@policysense.app" />
+        </label>
+
+        <label>
+          รหัสผ่าน
+          <input type="password" name="password" value="demo1234" />
+        </label>
+
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

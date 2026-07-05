@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}ถามผู้ช่วย AI{% endblock %}
+{% block content %}
+<h1>ผู้ช่วยประกัน + วางแผนการเงิน</h1>
+<p>รู้ทุกกรมธรรม์ทั้ง 3 ฉบับ · ตอบเรื่องเคลม ภาษี เกษียณ และการออมเพื่อลูก (คำนวณฝั่งเซิร์ฟเวอร์ Python)</p>
+
+<p style="font-size:0.9rem;font-weight:500;color:var(--deep)">ลองคำถามที่คนมีประกันหลายฉบับมักถามบ่อย:</p>
+<div class="quick-questions">
+  {% for q in quick_questions %}
+  <form method="post" action="{{ url_for('send_message') }}">
+    <input type="hidden" name="question" value="{{ q }}" />
+    <button type="submit" style="width:100%">{{ q }}</button>
+  </form>
+  {% endfor %}
+</div>
+
+<div class="chat-log">
+  {% if messages %}
+    {% for m in messages %}
+    <div class="bubble {{ m.role }}">{{ m.content }}</div>
+    {% endfor %}
+  {% else %}
+    <p><em>ยังไม่มีข้อความ</em></p>
+  {% endif %}
+</div>
+
+{% if messages and messages[-1].role == "assistant" %}
+<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem">
+  <form method="post" action="{{ url_for('decide') }}?next=chat">
+    <input type="hidden" name="decision_type" value="claim" />
+    <input type="hidden" name="context" value="ตัดสินใจยื่นเคลมหลังคุยกับ AI" />
+    <button type="submit" class="small-decide">✓ ตัดสินใจยื่นเคลม</button>
+  </form>
+  <form method="post" action="{{ url_for('decide') }}?next=chat">
+    <input type="hidden" name="decision_type" value="buy_more" />
+    <input type="hidden" name="context" value="ตัดสินใจซื้อเพิ่มหลังคุยกับ AI" />
+    <button type="submit" class="small-decide">✓ ตัดสินใจซื้อเพิ่ม</button>
+  </form>
+  <form method="post" action="{{ url_for('decide') }}?next=chat">
+    <input type="hidden" name="decision_type" value="no_action" />
+    <input type="hidden" name="context" value="รับทราบข้อมูล ยังไม่ทำตอนนี้" />
+    <button type="submit" class="small-decide muted">ยังไม่ทำตอนนี้</button>
+  </form>
+</div>
+{% endif %}
+
+<form class="chat-form" method="post" action="{{ url_for('send_message') }}">
+  <input type="text" name="question" placeholder="เช่น ถ้าจะซื้อประกันเพิ่ม ควรเริ่มจากอะไรก่อน?" />
+  <button type="submit">ถาม</button>
+</form>
+
+<p class="disclaimer">
+  ⚠️ คำตอบนี้เป็นการประเมินจากข้อมูลกรมธรรม์ที่วิเคราะห์เท่านั้น
+  ไม่ใช่การยืนยันสิทธิ์อย่างเป็นทางการจากบริษัทประกัน
+</p>
+{% endblock %}

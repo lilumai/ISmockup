@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}แดชบอร์ด{% endblock %}
+{% block content %}
+<h1>ภาพรวมความคุ้มครองของคุณ</h1>
+<p>
+  AI อ่านครบ 3 ฉบับ (เบี้ยรวม {{ "{:,}".format(total_premium) }} บ./ปี) —
+  พบ <strong style="color:var(--amber)">{{ dup_count }} หมวดซ้ำซ้อน</strong> ·
+  <strong style="color:var(--red)">{{ gap_count }} หมวดยังขาด</strong>
+</p>
+
+<div class="coverage-grid">
+  {% for c in coverage %}
+  <div class="coverage-card">
+    <span class="badge badge-{{ c.status }}">{{ c.badge_label }}</span>
+    <svg width="92" height="92">
+      <circle cx="46" cy="46" r="41.5" fill="none" stroke="#E7EEEB" stroke-width="9" />
+      <circle cx="46" cy="46" r="41.5" fill="none" stroke="{{ c.ring_color }}" stroke-width="9"
+        stroke-dasharray="{{ c.dasharray }}" stroke-linecap="round" transform="rotate(-90 46 46)" />
+      <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600">{{ c.pct }}%</text>
+    </svg>
+    <h3>{{ c.name }}</h3>
+    <p class="sub">{{ c.sub }}</p>
+    <p class="current">{{ "{:,}".format(c.current) if c.current else "—" }}</p>
+    <p class="target">เป้าหมายที่ควรมี {{ "{:,}".format(c.target) }} บ.</p>
+    <details>
+      <summary>มาจากกรมธรรม์ไหน?</summary>
+      {% if c.from_ %}
+      <ul>
+        {% for f in c.from_ %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <p>{{ c.note }}</p>
+    </details>
+  </div>
+  {% endfor %}
+</div>
+
+<details style="margin-top:1.5rem">
+  <summary style="cursor:pointer;color:var(--teal);font-weight:500">ดูรายกรมธรรม์ทั้ง 3 ฉบับ</summary>
+  <div class="policy-list" style="margin-top:0.75rem">
+    {% for p in policies %}
+    <div class="policy-card">
+      <span class="tag">{{ p.type }}</span> <span class="sub" style="font-size:0.75rem">{{ p.source }}</span>
+      <h3 style="margin:0.5rem 0 0">{{ p.insurer }} · {{ p.name }}</h3>
+      <ul>
+        {% for it in p['items'] %}
+        <li><span>{{ it.cat }}</span><span>{{ it.limit }}</span></li>
+        {% endfor %}
+      </ul>
+      <p style="border-top:1px solid var(--border);padding-top:0.5rem;font-size:0.8rem">
+        เบี้ย {{ "ฟรี" if p.premium == 0 else "{:,} บ./ปี".format(p.premium) }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+</details>
+
+<div class="decide-panel">
+  <p style="color:#E9F2EF;font-weight:600;margin:0">พร้อมตัดสินใจแล้ว? คุณเป็นคนเลือก — เราแค่หาข้อมูลอีกต่อให้</p>
+  <p>ทุกการตัดสินใจจะถูกบันทึกไว้บนเซิร์ฟเวอร์ และเมื่อรู้ผลจริง ระบบจะเรียนรู้เพื่อจะแนะนำแม่นขึ้นเรื่อย ๆ</p>
+  <div class="actions">
+    <form method="post" action="{{ url_for('decide') }}">
+      <input type="hidden" name="decision_type" value="claim" />
+      <input type="hidden" name="context" value="ยื่นเคลมค่ารักษาหมวดอุบัติเหตุ" />
+      <button type="submit">🔥 ยื่นเคลม</button>
+    </form>
+    <form method="post" action="{{ url_for('decide') }}">
+      <input type="hidden" name="decision_type" value="buy_more" />
+      <input type="hidden" name="context" value="ซื้อเพิ่มเติมหมวดที่ยังขาด: โรคร้ายแรง/OPD" />
+      <button type="submit">➕ ซื้อเพิ่มเติมหมวดที่ยังขาด (โรคร้ายแรง/OPD)</button>
+    </form>
+    <a href="{{ url_for('chat') }}"><button type="button" class="btn-outline">💬 ถามผู้ช่วย AI ต่อ</button></a>
+  </div>
+</div>
+
+<h2>↻ Feedback loop — บันทึกผลจริงเพื่อให้ระบบเรียนรู้</h2>
+{% if decisions %}
+  {% for d in decisions %}
+  <div class="decision-row">
+    <div>
+      <p style="margin:0;color:var(--deep)"><strong>{{ decision_type_label[d.decision_type] }}</strong> — <span style="color:var(--sub)">{{ d.context }}</span></p>
+      {% if d.outcome != "pending" %}
+      <p style="margin:0.25rem 0 0;color:var(--teal);font-size:0.9rem">✓ ผลลัพธ์: {{ outcome_label[d.outcome] }} — ข้อมูลนี้ถูกบันทึกให้ AI แล้ว</p>
+      {% endif %}
+    </div>
+    {% if d.outcome == "pending" %}
+    <div class="outcome-options">
+      {% for o in outcome_options %}
+      <form method="post" action="{{ url_for('record_outcome', decision_id=d.id) }}" style="display:inline">
+        <input type="hidden" name="outcome" value="{{ o.key }}" />
+        <button type="submit">{{ o.label }}</button>
+      </form>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}
+  <p><em>ยังไม่มีการตัดสินใจใด ๆ</em></p>
+{% endif %}
+{% endblock %}

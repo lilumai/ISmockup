@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>PolicySense — แดชบอร์ด</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <p>PolicySense</p>
+    <nav>
+      <a href="upload.html">1 · อัปโหลด</a>
+      <a href="dashboard.html">2 · แดชบอร์ด<span class="nav-badge-slot"></span></a>
+      <a href="chat.html">3 · ถามผู้ช่วย AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>ภาพรวมความคุ้มครองของคุณ</h1>
+    <p id="summaryLine">กำลังโหลดข้อมูลจาก API…</p>
+
+    <div class="coverage-grid" id="coverageGrid"></div>
+
+    <details style="margin-top:1.5rem">
+      <summary style="cursor:pointer;color:var(--teal);font-weight:500">ดูรายกรมธรรม์ทั้ง 3 ฉบับ</summary>
+      <div class="policy-list" id="policyList" style="margin-top:0.75rem"></div>
+    </details>
+
+    <div class="decide-panel">
+      <p style="color:#E9F2EF;font-weight:600;margin:0">พร้อมตัดสินใจแล้ว? คุณเป็นคนเลือก — เราแค่หาข้อมูลอีกต่อให้</p>
+      <p>ทุกการตัดสินใจถูกบันทึกผ่าน REST API ไปที่เซิร์ฟเวอร์ และเมื่อรู้ผลจริง ระบบจะเรียนรู้เพื่อจะแนะนำแม่นขึ้นเรื่อย ๆ</p>
+      <div class="actions">
+        <button type="button" id="claimBtn">🔥 ยื่นเคลม</button>
+        <button type="button" id="buyMoreBtn">➕ ซื้อเพิ่มเติมหมวดที่ยังขาด (โรคร้ายแรง/OPD)</button>
+        <a href="chat.html"><button type="button" class="btn-outline">💬 ถามผู้ช่วย AI ต่อ</button></a>
+      </div>
+    </div>
+
+    <h2>↻ Feedback loop — บันทึกผลจริงเพื่อให้ระบบเรียนรู้</h2>
+    <div id="feedbackLoop"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

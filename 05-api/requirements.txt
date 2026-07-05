@@ -1,0 +1,4 @@
+Flask>=3.0
+# Optional: only needed if you set ANTHROPIC_API_KEY to use the real Claude API
+# in /api/chat instead of the offline mock_answer() fallback.
+anthropic>=0.40
